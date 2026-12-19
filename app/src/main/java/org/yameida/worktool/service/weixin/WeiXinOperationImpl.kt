@@ -55,13 +55,13 @@ object WeiXinOperationImpl {
                     toSign(2)
                 } else if (isCurrentTimeInRange(3) && isSignTime(3)) {
                     toSign(3)
-                } else if (isCurrentTimeInRange(1) && isSignTime(1, true)) {
+                } /*else if (isCurrentTimeInRange(1) && isSignTime(1, true)) {
                     toOtherSign(1)//另一个
                 } else if (isCurrentTimeInRange(2) && isSignTime(2, true)) {
                     toOtherSign(2)//另一个
                 } else if (isCurrentTimeInRange(3) && isSignTime(3, true)) {
                     toOtherSign(3)//另一个
-                }
+                }*/
 
             } catch (_: Exception) {
             } finally {
@@ -155,11 +155,11 @@ object WeiXinOperationImpl {
         if (isOther) baseValue += 2
         baseValue += 10 //范围挪移到10-20+
 
-        if (currentHour == 8 || currentHour == 20) {
-            return currentMinute == (30 + baseValue)
-        } else {
-            return currentMinute == baseValue || currentMinute == (30 + baseValue)
-        }
+//        if (currentHour == 9 || currentHour == 21) {
+//            return currentMinute == (30 + baseValue)
+//        } else {
+        return currentMinute == baseValue || currentMinute == (30 + baseValue)
+//        }
     }
 
     fun toSign(type: Int) {
